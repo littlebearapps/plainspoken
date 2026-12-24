@@ -27,11 +27,11 @@ class ClaimsSkill(SkillBasics, unittest.TestCase):
     DRAFTING = True
     REFERENCES = ("evidence-rules.md", "ledger-format.md", "pinning.md", "regulated-claims.md", "claude-code.md")
 
-    def test_manual_only_with_its_argument_hint(self):
-        self.assertEqual(self.fm["disable-model-invocation"], "true")
+    def test_agent_can_start_it_with_its_argument_hint(self):
+        self.assertNotIn("disable-model-invocation", self.fm)
         self.assertEqual(self.fm["argument-hint"], "<article> [--ledger PATH]")
         self.assertLessEqual(len(self.fm["description"]), 250)
-        self.assertTrue(self.fm["description"].startswith("Verifies every number, quote, name and date"))
+        self.assertTrue(self.fm["description"].startswith("Checks a draft's numbers, quotes, names and dates"))
 
     def test_three_core_rules_in_the_first_40_lines(self):
         head = "\n".join(self.text.splitlines()[:40])

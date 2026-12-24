@@ -163,11 +163,8 @@ How to build and lay out a profile: [guides/voice-profiles.md](voice-profiles.md
 ## Always-on token cost
 
 The skill and agent descriptions sit in Claude's context in every session; that's the plugin's always-on cost.
-Measured 2026-10-25 with Claude Code CLI 2.1.310, `python3 -m scripts.dev.token_budget .` reports 490 tokens, against
-a budget of 500. Hooks add none.
+Measured 2026-12-24 with Claude Code CLI 2.1.357, `python3 -m scripts.dev.token_budget .` reports 1007 tokens, against
+a budget of 1,050. Hooks add none.
 
-That figure leaves out the nine manual-only skills (adapt, claims, copy-audit, doctor, kaizen, reader-value,
-register-check, setup and voice, about 700 tokens together), because Claude Code keeps their descriptions out of
-context ([docs/claude-code-facts.md](../docs/claude-code-facts.md) section 7). `claude --plugin-dir . plugin details
-plainspoken` counts them in its `Always-on` line. Without `--plugin-dir`, `claude plugin details plainspoken` only
+That covers every skill, because Claude can start any of them. Without `--plugin-dir`, `claude plugin details plainspoken` only
 finds an installed copy.

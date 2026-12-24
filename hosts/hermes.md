@@ -16,8 +16,8 @@ wins in Hermes; the skill still decides *what* to do.
   `--scope user`).
 - Claude Code tool names map as: Read → `read_file`, Write → `write_file`, Edit → `patch`, Bash → `terminal`,
   Grep/Glob → `search_files`. `allowed-tools`, `argument-hint` and `disable-model-invocation` are Claude Code
-  settings; the nine manual-only skills (`adapt`, `claims`, `copy-audit`, `doctor`, `kaizen`, `reader-value`,
-  `register-check`, `setup`, `voice`) still start only when the user asks.
+  settings. You can start any skill when a request fits, without waiting for the user to call it: say in one
+  line what you're about to run, then carry on.
 - Another skill named as `/plainspoken:<name>` loads with `skill_view("plainspoken:<name>")`. If that returns not
   found, read `<root>/skills/<name>/SKILL.md` and follow it.
 - Run every engine call from the project root (`cd` there first), as the skills say. Report files are keyed to it.

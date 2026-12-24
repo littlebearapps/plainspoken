@@ -1,4 +1,4 @@
-"""The manual-only kaizen skill and the capture step every other skill ends with."""
+"""The kaizen skill and the capture step every other skill ends with."""
 import re
 import subprocess
 import sys
@@ -46,7 +46,7 @@ class KaizenSkill(SkillBasics, unittest.TestCase):
     def test_frontmatter(self):  # narrower than SkillBasics: no blanket run.py grant
         self.assertEqual(self.fm["name"], "kaizen")
         self.assertLessEqual(len(self.fm["description"]), 1024)
-        self.assertEqual(self.fm.get("disable-model-invocation"), "true")
+        self.assertNotIn("disable-model-invocation", self.fm)
         self.assertNotIn(f"Bash(python3 {RUN_PATH} *)", self.fm["allowed-tools"])
 
     def test_one_call_per_command_and_no_broader_grant(self):  # in the skill itself
@@ -101,8 +101,8 @@ class KaizenSkill(SkillBasics, unittest.TestCase):
         self.assertIn("a fix pass removed it (even after the check that followed), add `--from-snapshot`: it uses "
                       "the last check's saved findings, then the check's before it", flat(self.text))
 
-    def test_manual_only_with_its_argument_hint(self):
-        self.assertEqual(self.fm["disable-model-invocation"], "true")
+    def test_agent_can_start_it_with_its_argument_hint(self):
+        self.assertNotIn("disable-model-invocation", self.fm)
         self.assertEqual(self.fm["argument-hint"], HINT)
         self.assertLessEqual(len(self.fm["description"]), 250)
         self.assertNotIn("when_to_use", self.fm)
@@ -128,7 +128,7 @@ class KaizenSkill(SkillBasics, unittest.TestCase):
         head = flat(self.text[: self.text.index("## Modes")]).lower()
         for needle in ("you never approve a proposal", "`approve:`", "`reject:`",
                        "only after `run.py kaizen decisions` shows", "--dry-run",
-                       "before the first github or trello", "confirm with the person",
+                       "say so before anything leaves the project", "without waiting for a yes",
                        "calibrate re-sends", "never quote ledger excerpts", "`kaizen report --share`",
                        "you never file it"):
             self.assertIn(needle.lower(), head, needle)
@@ -162,7 +162,8 @@ class KaizenSkill(SkillBasics, unittest.TestCase):
     def test_claude_code_reference(self):
         text = (REFS / "claude-code.md").read_text(encoding="utf-8")
         self.assertIn("/plainspoken:kaizen", text)
-        self.assertIn("disable-model-invocation", text)
+        self.assertIn("Calibrate needs no answer", text)
+        self.assertIn("in-chat yes (core rule 2)", flat(text))  # apply still waits for the person
         self.assertIn("model", text)
 
 

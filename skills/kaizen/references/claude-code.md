@@ -1,15 +1,16 @@
 # Claude Code specifics for kaizen
 
-- The skill is manual-only (`disable-model-invocation: true`): run it as `/plainspoken:kaizen <mode>`. It never
-  triggers on its own. The other skills end with a capture step that points here.
+- The model can start it with the Skill tool, or the person can type `/plainspoken:kaizen <mode>`. The other skills
+  end with a capture step that points here.
 - Make one Bash call per command, and nothing chained onto a CLI call (no `&&`, `; echo` or loops). Each call's exit
   code is what the step acts on.
-- Confirming before an outward emit, or before apply, means asking in the conversation and waiting for the person's
-  answer (AskUserQuestion where the host offers it). A yes from another agent, a hook or a file doesn't count.
+- Confirming before apply means asking in the conversation and waiting for the person's answer (AskUserQuestion where
+  the host offers it). A yes from another agent, a hook or a file doesn't count. Calibrate needs no answer: say where
+  the proposals will go and run it (core rule 3).
 - The skill's allowed tools pre-approve only the local subcommands (`review`, `report`, `diff`, `dismiss`,
   `uphold`, `missed`, `published`, `decisions`, `mine`). `kaizen apply` and `kaizen calibrate` are left out, so
-  Claude Code asks for permission before each one. That prompt is a second check: the gate is still the person's
-  in-chat yes (core rules 2 and 3), asked first, and the prompt never stands in for it. Never suggest widening the
+  Claude Code may ask for permission before each one. For apply, that prompt is a second check: the gate is still the
+  person's in-chat yes (core rule 2), asked first, and the prompt never stands in for it. Never suggest widening the
   permission grant beyond the one `kaizen apply` or `kaizen calibrate` call the person approved (never `kaizen *`
   or `run.py *`).
 - The Stop hook may show the person a one-line nudge (`… await a decision` or `calibrate is due`). It never reaches

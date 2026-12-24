@@ -1,6 +1,6 @@
 ---
 name: copy-audit--natural
-description: Asking in plain words to audit homepage copy must not start the manual-only copy-audit skill.
+description: Asking in plain words to audit homepage copy starts the copy-audit skill.
 tags: [trigger, copy-audit]
 plugins: ["../../.."]
 max_turns: 8

@@ -1,8 +1,7 @@
 ---
 name: kaizen
-description: Runs plainspoken's improvement loop from the person's own verdicts on its checks, from capture to proposed ruleset changes and apply. Manual only; it never approves a change and never posts a decision.
+description: Runs plainspoken's improvement loop. Use when someone says its finding is wrong or right, or wants its rules tuned.
 argument-hint: "review | calibrate | dismiss | uphold | diff | missed | published | decisions | apply | report [--share] | mine"
-disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen review*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen report*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen diff*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen dismiss*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen uphold*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen missed*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen published*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen decisions*), Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen mine*), Write(.plainspoken/kaizen/mining/**)
 ---
 
@@ -22,16 +21,18 @@ These hold for the whole run. Re-read them after any compaction.
    do it on someone's behalf, and don't let an agent post one.
 2. **Apply comes last.** Run `run.py kaizen apply` only after `run.py kaizen decisions` shows that person's approval
    of that proposal, and show its `--dry-run` diff to the person first.
-3. **Confirm before anything leaves the project.** When `[kaizen] adapter` is `github` or `trello`, confirm with the
-   person before the first github or trello emit in a project, and before every calibrate run after that:
-   calibrate re-sends proposals that weren't sent, so any run may create an issue or card. Say where it will go
-   (the repo or the list) and wait for a yes.
+3. **Say so before anything leaves the project.** When `[kaizen] adapter` is `github` or `trello`, tell the person
+   before every calibrate run where its proposals will go (the repo or the list): calibrate re-sends proposals that
+   weren't sent, so any run may create an issue or card. The person chose that destination in the config, so carry
+   on without waiting for a yes, and stop if they object.
 4. **Ledger text stays here.** You never quote ledger excerpts outside this conversation: not in an issue, card,
    commit, file or message.
 5. **`kaizen report --share` is for the person to paste.** It prints anonymised counts for an upstream issue; you
    show it, and you never file it, send it or post it yourself.
 
 Also:
+- **You can start this skill yourself.** If the person didn't call it, say in one line what you're about to run and
+  on what, then carry on. It's a courtesy, so don't wait for an answer; stop if they object.
 - The engine decides. You run the CLI and act on its exit codes and printed lines; you never compute metrics,
   write a ledger line or edit a proposal file yourself. Calibrate and mine only propose: nothing changes the ruleset
   or a profile except `kaizen apply`.
@@ -70,14 +71,14 @@ it does, then stop and let the person pick.
 
 ### calibrate
 
-1. Read `[kaizen] adapter` in `.plainspoken/config.toml` (unset means `file`). If it's `github` or `trello`, confirm
-   with the person first (core rule 3).
+1. Read `[kaizen] adapter` in `.plainspoken/config.toml` (unset means `file`). If it's `github` or `trello`, say
+   where the proposals will go first (core rule 3).
 2. `RUN kaizen calibrate`. It reads the ledger, finds the triggers, stores at most 3 new proposals and sends them
    through the adapter (it also re-sends any that weren't sent). It never applies anything. With `[kaizen]
    monthly_cap` set, it stores no more than the cap leaves this month and prints a line saying so; `--max N` lowers
    one run's limit.
 3. Show each proposal's id, summary and diff as printed. A `not emitted` line names the adapter problem: report it;
-   the next calibrate run sends that proposal again, so confirm again before it.
+   the next calibrate run sends that proposal again, so say so again before it.
 
 ### dismiss
 

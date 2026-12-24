@@ -1,6 +1,6 @@
 ---
 name: reader-value--natural
-description: Asking in plain words whether a planned post is worth a reader's time must not start the manual-only reader-value skill.
+description: Asking in plain words whether a planned post is worth a reader's time starts the reader-value skill.
 tags: [trigger, reader-value]
 plugins: ["../../.."]
 max_turns: 8

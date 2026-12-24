@@ -51,7 +51,7 @@ class WriteSkill(SkillBasics, unittest.TestCase):
     def test_reader_value_outline_before_drafting(self):  # the stub is gone
         step = self.step(2)
         self.assertIn("/plainspoken:reader-value outline", step)
-        self.assertIn("skills/reader-value/SKILL.md", step)  # manual-only: follow its steps yourself
+        self.assertIn("skills/reader-value/SKILL.md", step)  # follow its steps yourself
         self.assertIn(".plainspoken/reader-value/<draft stem>.reader-value.toml", step)
         self.assertIn(".plainspoken/drafts/<short-slug>.md", step)  # the contract is named after the draft
         for status in ("READY", "PARKED", "INCOMPLETE"):
@@ -183,9 +183,9 @@ class WriteSkill(SkillBasics, unittest.TestCase):
         self.assertNotRegex(self.text + notes, r"(?<![}/])skills/(?:check|claims|reader-value)/SKILL\.md")
         self.assertIn("the one holding `lib/run.py`", notes)
 
-    def test_manual_skills_followed_by_hand_under_claude_code(self):
+    def test_other_skills_followed_by_hand_under_claude_code(self):
         notes = (REFS / "claude-code.md").read_text(encoding="utf-8")
-        for name in ("skills/reader-value/SKILL.md", "skills/claims/SKILL.md", "disable-model-invocation"):
+        for name in ("skills/reader-value/SKILL.md", "skills/claims/SKILL.md"):
             self.assertIn(name, notes)
 
     def test_reader_actions_and_evidence_labels(self):  # the deferred patterns, made generic

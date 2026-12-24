@@ -1,6 +1,6 @@
 ---
 name: register-check--natural
-description: Asking in plain words to check an email's tone must not start the manual-only register-check skill.
+description: Asking in plain words to check an email's tone starts the register-check skill.
 tags: [trigger, register-check]
 plugins: ["../../.."]
 max_turns: 8

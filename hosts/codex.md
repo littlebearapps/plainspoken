@@ -14,8 +14,8 @@ Codex; the skill still decides *what* to do.
   `--plugin-locale '${user_config.locale}'` works the same way: the literal counts as unset. To write in British or
   American English, set `[locale] variant` in a config file (`RUN setup --host codex --locale <variant>`).
 - `allowed-tools`, `argument-hint` and `disable-model-invocation` in the frontmatter are Claude Code settings. Codex
-  ignores them. The nine manual-only skills (`adapt`, `claims`, `copy-audit`, `doctor`, `kaizen`, `reader-value`,
-  `register-check`, `setup`, `voice`) still start only when the user asks.
+  ignores them. You can start any skill when a request fits, without waiting for the user to call it: say in one
+  line what you're about to run, then carry on.
 - Another skill named as `/plainspoken:<name>` is `$plainspoken:<name>` here. If it doesn't load, read
   `<root>/skills/<name>/SKILL.md` and follow it.
 - Run every engine call from the project root, as the skills say. Report files are keyed to it.
