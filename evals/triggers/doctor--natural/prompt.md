@@ -1,6 +1,6 @@
 ---
 name: doctor--natural
-description: Asking in plain words what plainspoken needs on a machine must not start the manual-only doctor skill.
+description: Asking in plain words what plainspoken needs on a machine starts the doctor skill.
 tags: [trigger, doctor]
 plugins: ["../../.."]
 max_turns: 8

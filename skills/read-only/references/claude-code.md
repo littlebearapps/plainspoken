@@ -1,7 +1,7 @@
 # Claude Code specifics for read-only
 
 - The skill has no `disable-model-invocation`, so the model can start it, and so can another skill or an agent
-  workflow: `/plainspoken:read-only register-check draft.md`. The five skills it runs stay manual-only.
+  workflow: `/plainspoken:read-only register-check draft.md`. So can the five skills it runs, but those can write.
 - Its `allowed-tools` grants the CLI only, with no write. The list grants; it doesn't restrict, so a write isn't
   blocked: it goes through the normal permission check, and the person decides. How that behaves in `claude -p`:
   `docs/claude-code-facts.md`, section 9.

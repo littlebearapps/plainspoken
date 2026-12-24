@@ -1,6 +1,6 @@
 ---
 name: kaizen--natural
-description: Asking in plain words to stop a rule from flagging things must not start the manual-only kaizen skill.
+description: Asking in plain words to stop a rule from flagging things starts the kaizen skill.
 tags: [trigger, kaizen]
 plugins: ["../../.."]
 max_turns: 8

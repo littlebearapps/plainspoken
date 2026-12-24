@@ -8,8 +8,8 @@
   `--content-type social` for a social post). The check skill loads with its own allowed tools and starts its
   `plainspoken:tells-judge` subagents itself. If the Skill tool isn't available, follow
   `${CLAUDE_PLUGIN_ROOT}/skills/check/SKILL.md` step by step; its report-file writes will then ask for permission.
-- Steps 2 and 6: `reader-value` and `claims` are manual-only (`disable-model-invocation: true`), so the Skill tool
-  can't start them from here. Read `${CLAUDE_PLUGIN_ROOT}/skills/reader-value/SKILL.md` (outline mode) and
+- Steps 2 and 6: follow the `reader-value` and `claims` steps in this run rather than starting them with the Skill
+  tool. Read `${CLAUDE_PLUGIN_ROOT}/skills/reader-value/SKILL.md` (outline mode) and
   `${CLAUDE_PLUGIN_ROOT}/skills/claims/SKILL.md` and follow their steps, with their own `references/claude-code.md`
   notes. Writing the contract under
   `.plainspoken/reader-value/`, the ledger, saved sources and the checker reply asks for permission, because this

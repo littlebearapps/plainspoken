@@ -1,8 +1,7 @@
 ---
 name: setup
-description: Turns plainspoken's optional pieces on or off for this app (the writing nudge, the drafting rule, lint after edits, the tool-call and chat-reply checks), or prints the text to paste into claude.ai or ChatGPT. Manual only.
+description: Turns plainspoken's nudge, drafting rule and edit checks on or off, or prints its text for claude.ai or ChatGPT. Only to change them, not to explain them.
 argument-hint: "[claude-code | codex | hermes | claude-ai | chatgpt] [--scope project|user] [status | remove]"
-disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py setup *)
 ---
 
@@ -10,6 +9,9 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py setup *)
 
 > Running in Codex or Hermes Agent? Read `../../hosts/codex.md` or `../../hosts/hermes.md` (relative to this
 > skill's folder) once before step 1. In Claude Code, skip this note.
+
+**You can start this skill yourself.** If the person didn't call it, say in one line what you're about to run and
+on what, then carry on. It's a courtesy, so don't wait for an answer; stop if they object.
 
 `RUN` is `python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py`. Run it from the project root.
 
@@ -32,14 +34,19 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py setup *)
 2. **For claude.ai or ChatGPT chat**, run `RUN setup --host claude-ai` (or `chatgpt`), show the printed text and
    where to paste it, and stop. Nothing is written. Add `--locale en-GB` or `--locale en-US` if the person writes in
    British or American English: the text gains one line saying so.
-3. **Ask once.** Recommend: nudge on, drafting rule on (Claude Code only), lint after edits on, the tool-call check
-   left as it is unless the person asks for it (then `warn`; `block-once` holds a send back first), the chat-reply
-   check left as it is unless they ask for it, scope `project`
-   (Hermes: scope `user`, because Hermes runs plugins outside the project folder and reads the user-wide file).
-   Scope `user` applies in every project on this machine, but only where plainspoken is installed. Ask the person to
-   confirm or change these in one message. Don't change anything they didn't agree to.
-4. **Preview.** Run `RUN setup --host <host> --scope <scope> --nudge on|off [--rule on|off] --lint-watch on|off
-   [--chat-reply on|off] [--tool-call off|warn|block-once|ask] --dry-run` and show the file it would write.
+3. **Say it once, then go on.** Change only what the person asked for. If they didn't ask for setup at all, stop after
+   step 1's status and suggest the pieces that would help; change nothing. If they asked to set plainspoken up and
+   named no piece, use the recommended set: nudge on, drafting rule on (Claude Code only), lint after edits on, the
+   tool-call check left as it is unless the person asks for it (then `warn`; `block-once` holds a send back first),
+   the chat-reply check left as it is unless they ask for it, scope `project` (Hermes: scope `user`, because Hermes
+   runs plugins outside the project folder and reads the user-wide file). Scope `user` applies in every project on
+   this machine, but only where plainspoken is installed. Tell the person in one message what you'll change, then
+   carry on without waiting for an answer. Only on their request: scope `user` in Claude Code or Codex, turning a
+   check off, or loosening the tool-call check. Leave alone anything they've said no to, and never turn on a piece
+   their config sets to off unless they name it.
+4. **Preview.** Run `RUN setup --host <host> --scope <scope> [--nudge on|off] [--rule on|off] [--lint-watch on|off]
+   [--chat-reply on|off] [--tool-call off|warn|block-once|ask] --dry-run` and show the file it would write. Pass only
+   the pieces you're changing: the rest stay as they are.
 5. **Apply.** Run the same command without `--dry-run`. Show the status it prints and the line after it (start a new
    session; in Codex, trust the plugin's hooks with `/hooks`).
 6. **Undo,** when asked: `RUN setup --host <host> --scope <scope> --remove`. It deletes only the lines setup wrote.

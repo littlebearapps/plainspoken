@@ -1,8 +1,7 @@
 ---
 name: doctor
-description: Checks what plainspoken needs here (python3, its files, the config, the commands the judges use), lists each problem with its fix, and what to confirm by hand. Changes nothing. Manual only.
+description: Checks what plainspoken needs on this machine and lists fixes. Use when plainspoken fails or someone asks what it needs.
 argument-hint: "[claude-code | codex | hermes | claude-ai | chatgpt]"
-disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py doctor *)
 ---
 
@@ -10,6 +9,9 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py doctor *)
 
 > Running in Codex or Hermes Agent? Read `../../hosts/codex.md` or `../../hosts/hermes.md` (relative to this
 > skill's folder) once before step 1. In Claude Code, skip this note.
+
+**You can start this skill yourself.** If the person didn't call it, say in one line what you're about to run and
+on what, then carry on. It's a courtesy, so don't wait for an answer; stop if they object.
 
 `RUN` is `python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py`. Run it from the project root.
 

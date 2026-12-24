@@ -24,7 +24,7 @@ CASE_KEYS = {"schema_version", "name", "description", "tags", "plugins", "runs",
              "max_turns", "timeout_seconds", "allowed_tools", "append_system_prompt", "env"}
 GRADER_TYPES = {"regex", "tool_used", "tool_order", "file_exists", "llm", "baseline"}
 AUTO = {"check", "humanize", "write", "plain-language", "read-only"}
-MANUAL = {"voice", "copy-audit", "register-check", "adapt", "claims", "reader-value", "kaizen", "setup", "doctor"}
+SAYS_SO = {"voice", "copy-audit", "register-check", "adapt", "claims", "reader-value", "kaizen", "setup", "doctor"}
 READ_ONLY = {"Read", "Glob", "Grep", "Skill"}
 CLI_GRANT = "Bash(python3 *)"  # the run grants it with --allow-tools; covers `python3 <plugin>/lib/run.py …`
 
@@ -67,12 +67,12 @@ def grader_skill(g: dict) -> str:
 
 def is_slash(fm: dict, prompt: str) -> bool:
     skill = skill_of(fm)
-    return skill in MANUAL and prompt.startswith(f"/plainspoken:{skill}")
+    return skill in SAYS_SO and prompt.startswith(f"/plainspoken:{skill}")
 
 
 def skill_of(fm: dict) -> str:
     tags = flow_list(fm.get("tags", ""))
-    names = [t for t in tags if t in AUTO | MANUAL]
+    names = [t for t in tags if t in AUTO | SAYS_SO]
     assert "trigger" in tags and len(names) == 1, tags
     return names[0]
 
@@ -546,7 +546,7 @@ class EvalCases(unittest.TestCase):
                     skill = grader_skill(g)
                     self.assertTrue(rx.search(f'{{"skill": "plainspoken:{skill}"}}'))
                     self.assertTrue(rx.search(f'{{"skill":"{skill}"}}'))
-                    for other in (AUTO | MANUAL) - {skill}:
+                    for other in (AUTO | SAYS_SO) - {skill}:
                         self.assertIsNone(rx.search(f'{{"skill": "plainspoken:{other}"}}'), other)
 
     def test_polarity_counts(self):
@@ -562,41 +562,39 @@ class EvalCases(unittest.TestCase):
         for skill in AUTO:
             self.assertGreaterEqual(pos.get(skill, 0), 2 if skill in {"check", "humanize"} else 3, skill)
             self.assertGreaterEqual(neg.get(skill, 0), 1 if skill in {"check", "humanize"} else 2, skill)
-        for skill in MANUAL:
-            self.assertGreaterEqual(neg.get(skill, 0), 1, skill)
+        for skill in SAYS_SO:
+            self.assertGreaterEqual(pos.get(skill, 0), 1, skill)
             self.assertGreaterEqual(slash.get(skill, 0), 1, skill)
-            self.assertEqual(pos.get(skill, 0), 0, f"{skill} is manual-only: no fires grader")
 
-    def test_manual_natural_negatives_assert_no_invocation(self):
-        """A manual skill can't start on its own (its `disable-model-invocation` flag), so a
-        natural-language case for it would pass on the flag alone. Each one must assert the outcome: exactly one
-        `tool_used` grader on Skill, min 0 and max 0, that matches that skill whether or not it's namespaced."""
+    def test_natural_cases_start_the_skill(self):
+        """An agent can start these nine from a plain request (0.13.1), telling the person first. Each one's
+        natural-language case has exactly one `tool_used` grader on Skill, with no min or max, for that skill."""
         found: dict[str, list[str]] = {}
         for d, fm, prompt, graders in cases():
             skill = skill_of(fm)
-            if skill not in MANUAL or is_slash(fm, prompt):
+            if skill not in SAYS_SO or not d.name.endswith("--natural"):
                 continue
             found.setdefault(skill, []).append(d.name)
             with self.subTest(case=d.name):
                 self.assertFalse(prompt.lstrip().startswith("/"), "a natural-language case, not a slash command")
                 self.assertNotIn(f"plainspoken:{skill}", prompt)
-                never = [g for _, g, _ in graders if g.get("type") == "tool_used" and g.get("tool") == "Skill"
-                         and grader_skill(g) == skill and g.get("min") == "0" and g.get("max") == "0"]
-                self.assertEqual(len(never), 1, "one grader asserting the skill was never invoked")
-                rx = re.compile(never[0]["input_match"])
+                fires = [g for _, g, _ in graders if g.get("type") == "tool_used" and g.get("tool") == "Skill"
+                         and grader_skill(g) == skill and "min" not in g and "max" not in g]
+                self.assertEqual(len(fires), 1, "one grader asserting the skill was started")
+                rx = re.compile(fires[0]["input_match"])
                 self.assertTrue(rx.search(f'{{"skill": "plainspoken:{skill}"}}'))
                 self.assertTrue(rx.search(f'{{"skill":"{skill}"}}'))
-        self.assertEqual(set(found), MANUAL, "every manual skill has a natural-language negative")
+        self.assertEqual(set(found), SAYS_SO, "every one has a natural-language case")
 
     def test_no_case_needs_write_access_or_scaffolding(self):
         for d, fm, prompt, _ in cases():
             tools = set(flow_list(fm.get("allowed_tools", "[]")))
-            # Only a manual skill's slash case may ask for the scoped CLI grant; no case asks for Write or Edit.
+            # Only a slash case may ask for the scoped CLI grant; no case asks for Write or Edit.
             allowed = READ_ONLY | ({CLI_GRANT} if is_slash(fm, prompt) else set())
             self.assertLessEqual(tools, allowed, d.name)
             self.assertNotIn("env", fm, d.name)
 
-    def test_slash_cases_ask_for_the_cli(self):  # every manual skill runs the CLI at load
+    def test_slash_cases_ask_for_the_cli(self):  # every one of them runs the CLI at load
         for d, fm, prompt, _ in cases():
             if is_slash(fm, prompt):
                 self.assertIn(CLI_GRANT, flow_list(fm.get("allowed_tools", "[]")), d.name)

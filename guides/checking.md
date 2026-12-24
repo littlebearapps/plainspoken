@@ -163,29 +163,25 @@ didn't know and what it would do next. It never rewrites.
 
 ## The other language skills
 
-These run only when you call them:
+Claude can start these when a request fits, or you can type them:
 
     /plainspoken:voice build samples/*.md                  # build a voice profile from your own writing
     /plainspoken:copy-audit hero.md                        # audit buyer-facing copy against the evidence
     /plainspoken:register-check email.md --kind follow-up  # flag a message that reads wrong for its kind (flags only)
     /plainspoken:adapt post.md linkedin bluesky            # draft platform versions of a post (drafts only, nothing is posted)
 
-The checks among them can also start on their own, through `read-only`, which changes nothing: an agent can run a
-register check, a voice check, a copy audit, a claims check on an existing ledger or a reader-value delivery check
-on a draft and report back. A rewrite, a new profile, a contract or a ledger still waits for you.
+For the check alone, with nothing else written, use `read-only`. It covers a register check, a voice check, a copy
+audit, a claims check on an existing ledger and a reader-value delivery check.
 
-    /plainspoken:read-only register-check email.md --kind follow-up  # the same flags; an agent may start it
+    /plainspoken:read-only register-check email.md --kind follow-up  # the same flags, and no other change
 
 How to build and lay out a profile: [guides/voice-profiles.md](voice-profiles.md).
 
 ## Always-on token cost
 
 The skill and agent descriptions sit in Claude's context in every session; that's the plugin's always-on cost.
-Measured 2026-11-22 with Claude Code CLI 2.1.330, `python3 -m scripts.dev.token_budget .` reports 488 tokens, against
-a budget of 500. Hooks add none until you switch on an optional piece.
+Measured 2026-12-24 with Claude Code CLI 2.1.357, `python3 -m scripts.dev.token_budget .` reports 988 tokens, against
+a budget of 1,050. Hooks add none until you switch on an optional piece.
 
-That figure leaves out the nine manual-only skills (adapt, claims, copy-audit, doctor, kaizen, reader-value,
-register-check, setup and voice, about 700 tokens together), because Claude Code keeps their descriptions out of
-context ([docs/claude-code-facts.md](../docs/claude-code-facts.md) section 7). `claude --plugin-dir . plugin details
-plainspoken` counts them in its `Always-on` line. Without `--plugin-dir`, `claude plugin details plainspoken` only
+That covers every skill, because Claude can start any of them. Without `--plugin-dir`, `claude plugin details plainspoken` only
 finds an installed copy.

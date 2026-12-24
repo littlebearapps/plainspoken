@@ -13,7 +13,7 @@ from pathlib import Path
 
 from scripts.dev.lint_frontmatter import parse_frontmatter
 
-BUDGET = 500
+BUDGET = 1050  # every skill is listed since 0.13.1, so an agent can start any of them
 _COST = re.compile(r"Always-on:\s*~?([\d.,]+)(k?)\s*tok")  # `~1,025` past 1,000
 
 

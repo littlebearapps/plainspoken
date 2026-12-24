@@ -8,7 +8,9 @@ from plainspoken.registry import load_config
 from scripts.dev.lint_frontmatter import parse_frontmatter
 
 REPO = Path(__file__).resolve().parents[1]
-AUTO = {"check", "humanize", "write", "plain-language", "read-only"}
+# Said in every skill that used to be manual-only: an agent may start it, and tells the person without waiting.
+COURTESY = ("**You can start this skill yourself.** If the person didn't call it, say in one line what you're about to run "
+            "and on what, then carry on. It's a courtesy, so don't wait for an answer; stop if they object.")
 MARK = "<!-- plainspoken: quotes tells on purpose -->"
 # #12: no load-time command; the skill's first step runs the profile call explicitly (same command, same flags).
 FIRST_STEP = "**First, before any other step:** run"
@@ -59,7 +61,7 @@ class SkillBasics:
     def test_frontmatter(self):
         self.assertEqual(self.fm["name"], self.NAME)
         self.assertLessEqual(len(self.fm["description"]), 1024)
-        self.assertEqual(self.fm.get("disable-model-invocation") == "true", self.NAME not in AUTO)
+        self.assertNotIn("disable-model-invocation", self.fm)
         self.assertIn("Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py *)", self.fm.get("allowed-tools", ""))
 
     def test_size(self):

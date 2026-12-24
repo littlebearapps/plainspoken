@@ -189,6 +189,9 @@ Decision: `scripts/dev/token_budget.py` subtracts the per-component cost of ever
 `disable-model-invocation: true` and prints what it left out. Auto-trigger skills and agents still count in full, and
 `tests/test_descriptions.py` caps every description either way.
 
+Since 0.13.1 no shipped skill sets the flag: Claude can start any of them, so every description counts and the budget
+is 1,050. The subtraction stays for a skill that sets it again.
+
 ## 8. SubagentStart and SessionStart hook input
 
 Checked 2026-10-12 against the hooks reference (`https://code.claude.com/docs/en/hooks`).

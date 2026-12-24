@@ -4,7 +4,7 @@ plainspoken's checks will sometimes be wrong: a rule fires on writing that's fin
 see. The kaizen loop records what the checks flagged and what people did about it, and turns that record into
 proposed ruleset changes. A proposal changes nothing until a person approves it and someone runs `kaizen apply`.
 
-Everything here runs from `/plainspoken:kaizen <mode>` (manual only) or the CLI, `python3 lib/run.py kaizen …`.
+Everything here runs from `/plainspoken:kaizen <mode>` or the CLI, `python3 lib/run.py kaizen …`.
 Each subcommand prints its own `--help`.
 
 ## 1. Capture
@@ -102,8 +102,9 @@ Calibrate never applies anything. It sends each proposal through the adapter `[k
 - `trello`: one card per proposal, on `[kaizen.trello] list_id`.
 
 `github` and `trello` need `[kaizen] approvers`, the people whose decisions count. Creating that issue or card is the
-plugin's only outward write. The skill asks you before the first one in a project, and before each calibrate run
-after that, because calibrate also re-sends any proposal it couldn't send before.
+plugin's only outward write. The skill tells you where the proposals will go before each calibrate run, then carries on
+without waiting, because you chose the destination in the config. Calibrate also re-sends any proposal it couldn't
+send before.
 
 `kaizen review` lists what's waiting.
 

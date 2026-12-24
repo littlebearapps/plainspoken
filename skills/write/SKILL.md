@@ -57,8 +57,8 @@ Settle the draft's path now (where the user asks, else `.plainspoken/drafts/<sho
 `RUN config profile-for '<draft path>'`. If it prints a profile, the project gives this path its own voice: add
 `--profile '<the printed value>'` to every `RUN` call below that takes `--plugin-profile`, and keep both flags. Exit
 3 means there's none, so change nothing; exit 2 means stop and report its message. Then run the
-`reader-value` skill's outline mode against that path: `/plainspoken:reader-value outline <draft path>`. It's
-manual-only, so follow the outline mode in `${CLAUDE_PLUGIN_ROOT}/skills/reader-value/SKILL.md` yourself. Its
+`reader-value` skill's outline mode against that path: `/plainspoken:reader-value outline <draft path>`. Follow
+the outline mode in `${CLAUDE_PLUGIN_ROOT}/skills/reader-value/SKILL.md` yourself. Its
 contract lives at `.plainspoken/reader-value/<draft stem>.reader-value.toml`, named after the draft, so its deliver
 mode finds it later.
 
@@ -111,7 +111,7 @@ saved draft (`RUN check '<draft>' --plugin-profile '${user_config.profile}'`), r
 clause, detail or reason). Those two are the run's whole lint-only allowance: once they're spent, check step 1
 makes no more, and a line still there goes to the judges as `--keep <rule>`. Claims runs before the
 check, so its edits land before the four judges read the draft. Run `/plainspoken:claims` on the saved draft.
-It's manual-only, so follow
+Follow
 `${CLAUDE_PLUGIN_ROOT}/skills/claims/SKILL.md` yourself: it builds the claim ledger, pins every verified claim to a
 passage in a saved source, closes the gaps and has the isolated claims checker review the result. The figures and
 premises from step 2's `Claims to ledger` go in the ledger too. Its fixes soften, attribute, qualify or cut; they

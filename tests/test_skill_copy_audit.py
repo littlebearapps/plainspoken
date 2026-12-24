@@ -15,8 +15,8 @@ class CopyAuditSkill(SkillBasics, unittest.TestCase):
     REFERENCES = ("tells.md", "checklist.md", "claude-code.md", "principle.md", "outcomes-led.md",
                   "worked-examples.md", "section-design.md")
 
-    def test_manual_only(self):
-        self.assertEqual(self.fm["disable-model-invocation"], "true")
+    def test_agent_can_start_it(self):
+        self.assertNotIn("disable-model-invocation", self.fm)
 
     def test_pasted_text_is_saved_then_audited(self):
         self.assertIn(".plainspoken/drafts/", self.text)
