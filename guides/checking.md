@@ -151,7 +151,7 @@ didn't know and what it would do next. It never rewrites.
 
 ## The other language skills
 
-These run only when you call them:
+Claude can start these when a request fits, or you can type them:
 
     /plainspoken:voice build samples/*.md                  # build a voice profile from your own writing
     /plainspoken:copy-audit hero.md                        # audit buyer-facing copy against the evidence

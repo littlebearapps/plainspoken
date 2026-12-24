@@ -563,7 +563,7 @@ class EvalCases(unittest.TestCase):
         found: dict[str, list[str]] = {}
         for d, fm, prompt, graders in cases():
             skill = skill_of(fm)
-            if skill not in SAYS_SO or is_slash(fm, prompt):
+            if skill not in SAYS_SO or not d.name.endswith("--natural"):
                 continue
             found.setdefault(skill, []).append(d.name)
             with self.subTest(case=d.name):
