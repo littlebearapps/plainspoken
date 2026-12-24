@@ -1,6 +1,6 @@
 ---
 name: claims--natural
-description: Asking in plain words to fact-check a paragraph must not start the manual-only claims skill.
+description: Asking in plain words to fact-check a paragraph starts the claims skill.
 tags: [trigger, claims]
 plugins: ["../../.."]
 max_turns: 8

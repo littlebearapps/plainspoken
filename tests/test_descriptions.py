@@ -1,7 +1,6 @@
 """Per-component description caps, so the always-on budget is controlled offline.
 
-Auto-trigger skills and agents are listed in every session; manual-only skills aren't (Claude Code skills docs,
-checked 2026-10-12), but stay short anyway. Each task that adds a component adds its row."""
+Every skill and agent is listed in every session, so an agent can start any of them. Each task that adds a component adds its row."""
 import unittest
 from pathlib import Path
 
@@ -11,18 +10,18 @@ REPO = Path(__file__).resolve().parents[1]
 CAPS = {
     "skills/check/SKILL.md": 280,
     "skills/humanize/SKILL.md": 200,
-    "skills/voice/SKILL.md": 300,
+    "skills/voice/SKILL.md": 160,
     "skills/plain-language/SKILL.md": 240,
-    "skills/copy-audit/SKILL.md": 300,
-    "skills/register-check/SKILL.md": 300,
-    "skills/adapt/SKILL.md": 300,
+    "skills/copy-audit/SKILL.md": 160,
+    "skills/register-check/SKILL.md": 160,
+    "skills/adapt/SKILL.md": 160,
     "skills/write/SKILL.md": 240,
-    "skills/claims/SKILL.md": 250,
-    "skills/reader-value/SKILL.md": 250,
-    "skills/kaizen/SKILL.md": 250,
-    "skills/setup/SKILL.md": 250,
-    "skills/doctor/SKILL.md": 250,
-    "skills/read-only/SKILL.md": 90,  # #245: one listing for five checks; the agent rows below were cut to fit it
+    "skills/claims/SKILL.md": 160,
+    "skills/reader-value/SKILL.md": 160,
+    "skills/kaizen/SKILL.md": 160,
+    "skills/setup/SKILL.md": 160,
+    "skills/doctor/SKILL.md": 160,
+    "skills/read-only/SKILL.md": 90,
     # The four reviewing agents are only ever started by name, from a skill, so their listing says which (#245).
     "agents/tells-judge.md": 60,
     "agents/cold-reader.md": 60,

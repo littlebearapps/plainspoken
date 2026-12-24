@@ -1,8 +1,7 @@
 ---
 name: adapt
-description: Rewrites an article or page into drafts for other platforms and surfaces (LinkedIn, Bluesky, Mastodon, Reddit, a newsletter, a web page), each within that platform's format and length. Drafts only; it never posts.
+description: Rewrites a piece into drafts for LinkedIn, Bluesky, Reddit, a newsletter or a web page. Use when asked to adapt or repurpose one. Never posts.
 argument-hint: <file or pasted text> <platform...>
-disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py *), Write(.plainspoken/drafts/*)
 ---
 
@@ -13,6 +12,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py *), Write(.plainspo
 
 ## Core rules
 
+- **You can start this skill yourself.** If the person didn't call it, say in one line what you're about to run and
+  on what, then carry on. It's a courtesy, so don't wait for an answer; stop if they object.
 - Drafts only. Never post, schedule, submit or call a platform's API. Posting is out of scope: the writer copies a
   draft across and publishes it.
 - Adaptation is rewriting, not reformatting. Each draft is written for that platform's reader and stands on its own.

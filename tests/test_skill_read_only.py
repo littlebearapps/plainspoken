@@ -1,22 +1,13 @@
-"""The read-only entry (#245): the check-only modes of five manual-only skills, startable by an agent, with no write
-path, while every mode that writes stays manual."""
+"""The read-only entry (#245): the check-only modes of five skills that can also write, with no write path."""
 import re
 import unittest
 
 from tests._skills import REPO, SkillBasics, flat, load
 
-# The five manual-only skills whose check an agent may start, and the mode word each runs under read-only.
+# The five skills whose check it runs; each name is also the mode word.
 FIVE = ("register-check", "voice", "copy-audit", "claims", "reader-value")
 CLI = "Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py *)"
 WRITE_TOOLS = re.compile(r"\b(?:Write|Edit|MultiEdit|NotebookEdit)\b")
-# What each manual skill must say an agent may run, and the writing modes it keeps manual.
-AGENT_LINES = {
-    "register-check": ("/plainspoken:read-only register-check", "rewrite"),
-    "voice": ("/plainspoken:read-only voice", "`build` and `apply`"),
-    "copy-audit": ("/plainspoken:read-only copy-audit", "rewrite"),
-    "claims": ("/plainspoken:read-only claims", "scaffold"),
-    "reader-value": ("/plainspoken:read-only reader-value", "`outline`"),
-}
 
 
 def tools(fm: dict) -> list[str]:
@@ -42,7 +33,7 @@ class ReadOnlySkill(SkillBasics, unittest.TestCase):
             self.assertIn(word, desc)
         self.assertRegex(desc, r"(?i)edits nothing")
 
-    def test_each_mode_follows_the_manual_skill(self):
+    def test_each_mode_follows_the_skill(self):
         body = flat(self.text)
         for name in FIVE:
             with self.subTest(mode=name):
@@ -81,32 +72,22 @@ class ReadOnlySkill(SkillBasics, unittest.TestCase):
         self.assertRegex(flat(self.text), r"(?i)with no mode word, or another one, list the five")
 
 
-class WritingModesStayManual(unittest.TestCase):
-    def test_the_five_stay_manual_and_say_what_an_agent_may_run(self):
+class TheFiveNameIt(unittest.TestCase):
+    def test_the_five_point_to_the_check_only_route(self):  # an agent can start them too: tests/test_agent_start.py
         for name in FIVE:
-            fm, text = load(name)
+            _, text = load(name)
             core = flat(text.split("**First, before any other step:**", 1)[0])
-            line, kept = AGENT_LINES[name]
             with self.subTest(skill=name):
-                self.assertEqual(fm.get("disable-model-invocation"), "true")
-                self.assertIn("Modes an agent may run:", core)
-                self.assertIn(line, core)
-                self.assertIn(kept, core)
-                self.assertRegex(core, r"starts? only when the person asks")
+                self.assertIn(f"/plainspoken:read-only {name}", core)
                 notes = (REPO / "skills" / name / "references" / "claude-code.md").read_text(encoding="utf-8")
-                self.assertIn("/plainspoken:read-only", notes)
-
-    def test_only_one_entry_is_added(self):  # one listing for five checks keeps the always-on cost down
-        auto = sorted(p.parent.name for p in (REPO / "skills").glob("*/SKILL.md")
-                      if load(p.parent.name)[0].get("disable-model-invocation") != "true")
-        self.assertEqual(auto, ["check", "humanize", "plain-language", "read-only", "write"])
+                self.assertIn(f"/plainspoken:read-only {name}", notes)
 
     def test_host_notes_name_it(self):
         for host in ("codex", "hermes"):
             text = flat((REPO / "hosts" / f"{host}.md").read_text(encoding="utf-8"))
             with self.subTest(host=host):
-                self.assertTrue(re.search(r"(?i)the nine manual-only skills", text), host)
-                self.assertTrue(re.search(r"`read-only`[^.]*may start on its own", text), host)
+                self.assertIn("You can start any skill when a request fits", text)
+                self.assertRegex(text, r"`read-only`[^.]*writes nothing")
 
 
 if __name__ == "__main__":

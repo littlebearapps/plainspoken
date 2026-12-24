@@ -1,6 +1,6 @@
 ---
 name: adapt--natural
-description: Asking in plain words for a LinkedIn post must not start the manual-only adapt skill.
+description: Asking in plain words for a LinkedIn post starts the adapt skill.
 tags: [trigger, adapt]
 plugins: ["../../.."]
 max_turns: 8

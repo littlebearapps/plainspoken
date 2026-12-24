@@ -444,7 +444,8 @@ A project that already has its own checks can narrow what plainspoken does:
   `/plainspoken:write …` still runs (probed with Claude Code 2.1.303:
   [docs/claude-code-facts.md](../docs/claude-code-facts.md) section 11). Asking for a denied skill in plain words no
   longer works, so type its slash command. When a skill hands over to a denied one (write to check, check to
-  humanize), it reads that skill's file and follows its steps instead.
+  humanize), it reads that skill's file and follows its steps instead. The same rule works for any other skill, such as
+  `Skill(plainspoken:setup)`.
 
 ## Keep reports out of git
 

@@ -1,9 +1,7 @@
 # Claude Code specifics for copy-audit
 
-- The skill is manual-only (`disable-model-invocation: true`): run it as `/plainspoken:copy-audit`. It never triggers
-  on its own.
-- An agent can start the audit without the person: `/plainspoken:read-only copy-audit <file>` runs the same
-  steps with no write pre-approved (`skills/read-only/`).
+- The model can start it with the Skill tool, or the person can type `/plainspoken:copy-audit`.
+- For the check alone, with no write pre-approved: `/plainspoken:read-only copy-audit <file>` (`skills/read-only/`).
 - It can run the CLI and write only `.plainspoken/drafts/*`. Pasted text is saved there first so the checker has a
   file to read. If that write is refused, audit the text as given and report the lint step as skipped.
 - `${user_config.profile}` may stay as the literal text when the plugin loads with `--plugin-dir`. The CLI treats the

@@ -1,6 +1,6 @@
 ---
 name: voice--natural
-description: Asking in plain words to capture a writing voice must not start the manual-only voice skill.
+description: Asking in plain words to capture a writing voice starts the voice skill.
 tags: [trigger, voice]
 plugins: ["../../.."]
 max_turns: 8

@@ -10,9 +10,8 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py *)
 > Running in Codex or Hermes Agent? Read `../../hosts/codex.md` or `../../hosts/hermes.md` (relative to this
 > skill's folder) once before step 1. In Claude Code, skip this note.
 
-Five skills that check a draft are manual-only, because each also has a mode that writes. This entry runs only their
-checks, so an agent can start one on a draft and report without waiting for a person. Every mode that writes stays
-behind the skill's own slash command.
+Five skills that check a draft also have a mode that writes. This entry runs only their checks, for a report and
+nothing else. To write, start the skill itself.
 
 ## Core rules
 
@@ -20,7 +19,7 @@ behind the skill's own slash command.
   source, never save a rewrite, and never send, schedule or post anything. Never run `claims scaffold`,
   `claims pin`, `claims stamp`, `reader-value template` or a `kaizen` command other than the capture line at the end.
 - A request to fix, rewrite, apply, build, pin, stamp or outline is a writing mode. Don't start it here: say which
-  command runs it (`/plainspoken:<skill> …`) and that the person starts it.
+  command runs it (`/plainspoken:<skill> …`), which you can start too.
 - The engine's own records are what a run leaves behind: the lint's capture, `claims status` and `claims record`,
   `reader-value deliver`. A register check records nothing.
 - The one file you save yourself is an isolated checker's reply, under `.plainspoken/reports/`, for `claims` and
@@ -56,8 +55,8 @@ first-step profile call, which has run.
   `paths`; if the ledger doesn't exist, stop with `claims: INCOMPLETE` and say `/plainspoken:claims` builds one. Then
   run `claims gaps`, `claims validate` and `claims recheck` and report what they print, without fixing anything, and
   run step 6 (the isolated `claims-checker`, `claims record`, `claims status`). Skip steps 2 to 5 and 7: they write
-  the ledger. If `claims checker-input` exits 1, the ledger is stale: report `claims: INCOMPLETE` and say the person
-  restamps it with `/plainspoken:claims`.
+  the ledger. If `claims checker-input` exits 1, the ledger is stale: report `claims: INCOMPLETE` and say
+  `/plainspoken:claims` restamps it.
 - `reader-value <draft>`: read `${CLAUDE_PLUGIN_ROOT}/skills/reader-value/SKILL.md` and run its Deliver mode, steps
   1 to 6. Never outline mode. No contract, or one that doesn't validate, gives `reader-value: INCOMPLETE` and the
   pointer to `/plainspoken:reader-value outline`.
