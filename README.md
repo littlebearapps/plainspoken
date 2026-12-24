@@ -69,24 +69,24 @@ Updates, pinning a release, the Hermes install scan and uninstalling are in [gui
 
 ## What you get
 
-Thirteen skills. Four start on their own when a request fits; the other nine run only when you call them, so their
-descriptions stay out of your context.
+Thirteen skills. Claude can start any of them when a request fits, without waiting for a yes, or you can type the
+slash command. Nine of them ask Claude to tell you first when you didn't ask for the skill. To keep one for yourself, see [the FAQ](guides/faq.md#can-i-stop-the-skills-starting-on-their-own).
 
-| Skill | What it does | Starts |
-|---|---|---|
-| `check` | Lints a draft, sends it to four isolated judges and fixes what they find, never adding | on its own |
-| `humanize` | Rewrites AI patterns out of a draft in your voice, without adding facts | on its own |
-| `write` | Drafts from your notes or brief in your voice, then runs the check | on its own |
-| `plain-language` | Rewrites or checks text so someone outside the field gets it on one read | on its own |
-| `voice` | Builds a voice profile from your own writing samples, applies it or checks against it | when called |
-| `copy-audit` | Audits buyer-facing copy line by line against the evidence | when called |
-| `register-check` | Flags tone, pressure and consent problems in a message before you send it (flags only) | when called |
-| `adapt` | Drafts platform versions of a post; nothing is posted | when called |
-| `claims` | Checks every number, quote, name and date against sources you've saved | when called |
-| `reader-value` | Sets what the reader gets before drafting, then checks the draft delivers it | when called |
-| `kaizen` | Turns your verdicts on findings into proposed rule changes you approve or reject | when called |
-| `setup` | Turns the optional pieces on or off, or prints the paste-in text for chat apps | when called |
-| `doctor` | Checks what this app can run and lists what to fix; changes nothing | when called |
+| Skill | What it does |
+|---|---|
+| `check` | Lints a draft, sends it to four isolated judges and fixes what they find, never adding |
+| `humanize` | Rewrites AI patterns out of a draft in your voice, without adding facts |
+| `write` | Drafts from your notes or brief in your voice, then runs the check |
+| `plain-language` | Rewrites or checks text so someone outside the field gets it on one read |
+| `voice` | Builds a voice profile from your own writing samples, applies it or checks against it |
+| `copy-audit` | Audits buyer-facing copy line by line against the evidence |
+| `register-check` | Flags tone, pressure and consent problems in a message before you send it (flags only) |
+| `adapt` | Drafts platform versions of a post; nothing is posted |
+| `claims` | Checks every number, quote, name and date against sources you've saved |
+| `reader-value` | Sets what the reader gets before drafting, then checks the draft delivers it |
+| `kaizen` | Turns your verdicts on findings into proposed rule changes you approve or reject |
+| `setup` | Turns the optional pieces on or off, or prints the paste-in text for chat apps |
+| `doctor` | Checks what this app can run and lists what to fix; changes nothing |
 
 Four agents do the reviewing, each in a fresh context, read-only:
 - `tells-judge`: the check's judges, one per group of tells, returning JSON verdicts with the exact text as evidence.

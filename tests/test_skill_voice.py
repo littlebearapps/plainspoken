@@ -35,8 +35,8 @@ class VoiceSkill(SkillBasics, unittest.TestCase):
         refs = (REPO / "skills" / "voice" / "references" / "check.md").read_text(encoding="utf-8")
         self.assertIn(QUESTION, self.text + refs)
 
-    def test_manual_only_and_writes_only_profiles_and_samples(self):
-        self.assertEqual(self.fm["disable-model-invocation"], "true")
+    def test_agent_can_start_it_and_writes_only_profiles_and_samples(self):
+        self.assertNotIn("disable-model-invocation", self.fm)
         self.assertIn("Write(.plainspoken/profiles/*.toml)", self.fm["allowed-tools"])
         self.assertIn("Write(.plainspoken/samples/*)", self.fm["allowed-tools"])
 

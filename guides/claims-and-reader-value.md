@@ -3,7 +3,7 @@
 This guide is for anyone who wants a piece to be honest about what it says and what it gives the reader. It covers
 the claims skill, the reader-value skill, the integrity hook, the CLI commands underneath them and their settings.
 
-Both skills are manual: they run only when you call them. `write` uses both. It runs the reader-value outline
+Claude can start both skills when a request fits, or you can type them. `write` uses both. It runs the reader-value outline
 before it drafts, and the claims skill on the saved draft.
 
     /plainspoken:reader-value outline drafts/hot-water.md   # the contract, before drafting; parks a piece with no honest benefit

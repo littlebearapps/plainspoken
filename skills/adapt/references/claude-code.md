@@ -1,7 +1,7 @@
 # Claude Code specifics for adapt
 
-- The skill is manual-only (`disable-model-invocation: true`): run it as `/plainspoken:adapt <file or pasted text>
-  <platform...>`. It never triggers on its own.
+- The model can start it with the Skill tool, or the person can type `/plainspoken:adapt <file or pasted text>
+  <platform...>`.
 - It can run the CLI and write only `.plainspoken/drafts/*`. Pasted text is saved there first so the checker has a
   file to read. If that write is refused, work on the text as given, show the drafts in the reply and report the
   lint step as skipped.

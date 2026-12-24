@@ -1,7 +1,6 @@
 # Claude Code specifics for claims
 
-- The skill is manual-only (`disable-model-invocation: true`): run it as `/plainspoken:claims <article>`. It never
-  triggers on its own.
+- The model can start it with the Skill tool, or the person can type `/plainspoken:claims <article>`.
 - The checker is the `plainspoken:claims-checker` subagent. Start it with the Agent tool in the foreground (never
   `run_in_background`), one agent per run, and give it only the prompt SKILL.md step 6 names. It's read-only
   (Read, Grep, Glob) and runs without the project's CLAUDE.md. Save only the JSON object of its reply (first `{`

@@ -1,4 +1,4 @@
-"""The manual-only doctor skill (#113) and setup's step that passes host-check warnings on."""
+"""The doctor skill (#113) and setup's step that passes host-check warnings on."""
 import unittest
 
 from tests._skills import REPO, flat, load
@@ -16,10 +16,10 @@ class DoctorSkill(unittest.TestCase):
 
     def test_frontmatter(self):
         self.assertEqual(self.fm["name"], "doctor")
-        self.assertEqual(self.fm["disable-model-invocation"], "true")
+        self.assertNotIn("disable-model-invocation", self.fm)
         self.assertEqual(self.fm["allowed-tools"], "Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py doctor *)")
         self.assertLessEqual(len(self.fm["description"]), 250)
-        self.assertIn("Manual only", self.fm["description"])
+        self.assertNotIn("Manual only", self.fm["description"])
 
     def test_same_host_note_as_setup(self):
         self.assertEqual(note(self.text), note(load("setup")[1]))

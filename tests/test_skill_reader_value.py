@@ -31,11 +31,11 @@ class ReaderValueSkill(SkillBasics, unittest.TestCase):
     DRAFTING = True
     REFERENCES = ("contract.md", "outline-gate.md", "delivery-gate.md", "action-modules.md", "claude-code.md")
 
-    def test_manual_only_with_its_argument_hint(self):
-        self.assertEqual(self.fm["disable-model-invocation"], "true")
+    def test_agent_can_start_it_with_its_argument_hint(self):
+        self.assertNotIn("disable-model-invocation", self.fm)
         self.assertEqual(self.fm["argument-hint"], "outline|deliver <file>")
         self.assertLessEqual(len(self.fm["description"]), 250)
-        self.assertIn("Manual only", self.fm["description"])
+        self.assertNotIn("Manual only", self.fm["description"])
 
     def test_three_core_rules_in_the_first_40_lines(self):
         head = flat("\n".join(self.text.splitlines()[:40]))

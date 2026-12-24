@@ -1,8 +1,7 @@
 ---
 name: reader-value
-description: Sets the benefit a piece promises its reader before drafting, then checks the draft delivers it before it ships. Parks a piece with no honest benefit. Manual only; it never sends or publishes.
+description: Sets the benefit a piece promises its reader, then checks the draft delivers it. Use when asked if a piece is worth reading.
 argument-hint: "outline|deliver <file>"
-disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py *), Write(.plainspoken/reader-value/*), Edit(.plainspoken/reader-value/*), Write(.plainspoken/reports/*.delivery-reply.json)
 ---
 
@@ -25,6 +24,8 @@ These three hold for the whole run. Re-read them after any compaction.
    volume, a competitor's coverage, a keyword or an excuse for a CTA is parked, not drafted.
 
 Also:
+- **You can start this skill yourself.** If the person didn't call it, say in one line what you're about to run and
+  on what, then carry on. It's a courtesy, so don't wait for an answer; stop if they object.
 - You never award your own delivery pass. The isolated `delivery-checker` reads the draft against the contract in
   a fresh context, and only `RUN reader-value deliver` says PASS. Your own reading is a self-check, never a pass.
 - Counts are never the gate. A draft with plenty of tips, tools or callouts that doesn't deliver its promised outcome
