@@ -152,6 +152,13 @@ class KaizenSkill(SkillBasics, unittest.TestCase):
         self.assertLess(block.index("kaizen decisions"), block.index("--dry-run"))
         self.assertLess(block.index("--dry-run"), block.rindex("kaizen apply"))
 
+    def test_apply_always_waits_for_the_persons_go(self):  # the "don't wait" line never covers it
+        head = flat(self.text[: self.text.index("## Modes")])
+        self.assertIn("Then wait for their go in this chat, `--all-approved` included.", head)
+        block = flat(self.text.split("### apply", 1)[1].split("\n### ", 1)[0])
+        self.assertIn("When they say go, `RUN kaizen apply", block)
+        self.assertIn("show the diff and wait for their go", block)
+
     def test_mine_points_to_its_reference(self):
         block = self.text.split("### mine", 1)[1].split("\n## ", 1)[0]
         self.assertIn("references/mining.md", block)

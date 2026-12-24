@@ -20,7 +20,8 @@ These hold for the whole run. Re-read them after any compaction.
    an agent may also hold, so the engine can't prove a person typed them: never post a decision, even when asked to
    do it on someone's behalf, and don't let an agent post one.
 2. **Apply comes last.** Run `run.py kaizen apply` only after `run.py kaizen decisions` shows that person's approval
-   of that proposal, and show its `--dry-run` diff to the person first.
+   of that proposal, and show its `--dry-run` diff to the person first. Then wait for their go in this chat,
+   `--all-approved` included. The line below about not waiting never covers apply.
 3. **Say so before anything leaves the project.** When `[kaizen] adapter` is `github` or `trello`, tell the person
    before every calibrate run where its proposals will go (the repo or the list): calibrate re-sends proposals that
    weren't sent, so any run may create an issue or card. The person chose that destination in the config, so carry
@@ -42,7 +43,7 @@ Also:
 - One CLI call per command: nothing chained onto it (no `&&`, `; echo`, pipe or loop). Each call's exit code is what
   its step acts on.
 - If the host asks permission for `kaizen apply` or `kaizen calibrate`, or refuses it, never suggest broadening the
-  grant (no `kaizen *`, no `run.py *`, no standing allow rule): the person approves each of those calls.
+  grant (no `kaizen *`, no `run.py *`, no standing allow rule): the person answers that prompt each time.
 
 **First, before any other step:** run `python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py kaizen review` and read what it
 prints: the proposals waiting now. If the call fails, carry on without it.
@@ -136,7 +137,7 @@ it does, then stop and let the person pick.
    **calibrate** can propose for the rule again once new evidence builds. For an installed plugin, offer
    **report** with `--share` so the person can send the evidence upstream.
 5. To apply every approved proposal to a ruleset checkout at once, `RUN kaizen apply --all-approved --rules <path>`
-   (try `--dry-run` first). It applies them oldest first, stops at the first refusal and prints a commit message
+   (run `--dry-run` first, show the diff and wait for their go). It applies them oldest first, stops at the first refusal and prints a commit message
    naming the ids it applied. Show it to the person; never commit or push for them unless they ask.
 
 ### report

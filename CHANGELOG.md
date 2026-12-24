@@ -8,7 +8,8 @@ but the entry said it closed it.
 ## [0.13.1](https://github.com/littlebearapps/plainspoken/compare/v0.13.0...v0.13.1) (2026-12-24)
 
 In short: Claude can start any of the thirteen skills. Nine of them used to run only when you typed the command.
-They now ask Claude to tell you first and carry on, not wait for a yes. `setup` and `kaizen calibrate` work the same way;
+They now ask Claude to tell you first and carry on, not wait for a yes. `kaizen calibrate` works the same way, and so does
+`setup` once you've asked for it;
 `kaizen apply` still needs your approval. The plugin's descriptions now take about 1,000 tokens a session, up from
 about 500. To keep a skill for yourself, deny it: see
 [the FAQ](guides/faq.md#can-i-stop-the-skills-starting-on-their-own).

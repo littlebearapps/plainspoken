@@ -44,7 +44,7 @@ send a made-up example that reproduces it, or describe the shape of the text ins
 
 plainspoken runs inside Claude Code, Cowork, Codex or Hermes Agent, on your own machine. Its engine is Python with
 the standard library only, and the checks run offline: the lint, the hooks, the claims recheck and the kaizen ledger
-make no network calls. Two things go online, and only when you start them:
+make no network calls. Two things go online, and only once you've set them up:
 
 - the kaizen adapters for GitHub and Trello, once you configure them: they open one issue or card per proposal and
   read the decisions posted on it;

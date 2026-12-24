@@ -26,12 +26,17 @@ class AgentStart(unittest.TestCase):
         for folder in ("skills", "guides", "hosts"):
             for f in sorted((REPO / folder).rglob("*.md")):
                 with self.subTest(file=f.relative_to(REPO).as_posix()):
-                    self.assertNotIn("manual-only", f.read_text(encoding="utf-8").lower())
+                    text = flat(f.read_text(encoding="utf-8")).lower()
+                    for old in ("manual-only", "manual only", "only when you call", "skills are manual"):
+                        self.assertNotIn(old, text)
 
     def test_setup_says_it_and_goes_on(self):
         text = flat((REPO / "skills/setup/SKILL.md").read_text(encoding="utf-8"))
         self.assertIn("carry on without waiting for an answer", text)
         self.assertIn("Only on their request:", text)
+        self.assertIn("If they didn't ask for setup at all, stop after step 1's status", text)
+        self.assertIn("never turn on a piece their config sets to off", text)
+        self.assertIn("Pass only the pieces you're changing", text)
 
 
 if __name__ == "__main__":
