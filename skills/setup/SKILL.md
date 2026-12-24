@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Turns plainspoken's nudge, drafting rule and edit checks on or off, or prints its text for claude.ai or ChatGPT. Use when asked to change them.
+description: Turns plainspoken's nudge, drafting rule and edit checks on or off, or prints its text for claude.ai or ChatGPT. Only to change them, not to explain them.
 argument-hint: "[claude-code | codex | hermes | claude-ai | chatgpt] [--scope project|user] [status | remove]"
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/lib/run.py setup *)
 ---
